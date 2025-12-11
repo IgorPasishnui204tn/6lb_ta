@@ -1,0 +1,26 @@
+def flatten(nested_list):
+    try:
+        if not isinstance(nested_list, list):
+            raise TypeError("Помилка: очікується список.")
+
+        result = []
+
+        for item in nested_list:
+            if isinstance(item, list):
+                # розгортання вкладеного списку за допомогою comprehension
+                result.extend([x for x in item] if not any(isinstance(x, list) for x in item)
+                              else flatten(item))
+            else:
+                result.append(item)
+
+        return result
+
+    except Exception as e:
+        print("Сталася помилка:", e)
+        return []
+
+
+# ---- Контрольний приклад ----
+data = [1, [2, 3], [4, [5, 6]], 7]
+print("Вхідний список:", data)
+print("Плоский список:", flatten(data))
